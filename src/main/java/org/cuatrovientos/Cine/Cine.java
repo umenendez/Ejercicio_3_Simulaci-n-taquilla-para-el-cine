@@ -1,9 +1,6 @@
 package org.cuatrovientos.Cine;
 
-/**
- * Hello world!
- */
-public class App {
+public class Cine {
     public static void main(String[] args) {
         System.out.println("Hello World!");
     }
