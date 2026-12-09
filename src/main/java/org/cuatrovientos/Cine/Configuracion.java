@@ -1,5 +1,17 @@
+
 package org.cuatrovientos.Cine;
 
 public class Configuracion {
 
+    public static final int ASIENTOS = 200;
+
+    public static final int NUM_TAQUILLAS = 2;
+
+    public static final int TIEMPO_MIN_VENTA = 20;
+    public static final int TIEMPO_MAX_VENTA = 30;
+
+    public static final int CLIENTES_MINUTO_MIN = 10;
+    public static final int CLIENTES_MINUTO_MAX = 15;
+
+    public static final int TIEMPO_APERTURA = 30;
 }
