@@ -1,20 +1,42 @@
 
 package org.cuatrovientos.Cine;
 
+import java.io.ObjectInputFilter.Config;
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.concurrent.Semaphore;
 
 public class ColaTaquilla implements Runnable {
 
     private ArrayList<Cliente> clientes;
     private Semaphore semaforo;
+    private Integer contadorClientes;
+    private int id;
 
-    public ColaTaquilla() {
+    public ColaTaquilla(int id) {
         clientes = new ArrayList<>();
         semaforo = new Semaphore(1);
+        contadorClientes = 0;
+        this.id = id;
     }
 
-    public void añadirCliente(Cliente cliente) {
+    public Integer getContadorClientes() {
+		return contadorClientes;
+	}
+
+	public void setContadorClientes(Integer contadorClientes) {
+		this.contadorClientes = contadorClientes;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public void añadirCliente(Cliente cliente) {
         try {
             semaforo.acquire();
             clientes.add(cliente);
@@ -51,6 +73,20 @@ public class ColaTaquilla implements Runnable {
 
     @Override
     public void run() {
+    		try {
+			Thread.sleep(Configuracion.TIEMPO_ENTRE_CLIENTES);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+    		Random random = new Random();
+    		int cantidadClientes = random.nextInt(Configuracion.CLIENTES_MINUTO_MAX - Configuracion.CLIENTES_MINUTO_MIN + 1)
+					+ Configuracion.CLIENTES_MINUTO_MIN;
+    		for (int i = 1; i < cantidadClientes; i++) {
+    			contadorClientes++;
+    			clientes.add(new Cliente(contadorClientes));
+			}
+    	
         
     }
 }

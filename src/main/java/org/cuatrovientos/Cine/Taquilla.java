@@ -8,9 +8,10 @@ public class Taquilla implements Runnable {
 	
 	private int id;
 	private ColaTaquilla colaTaquilla;
+	private boolean taquillasAbiertas;
 	
 	
-	public Taquilla(int id, ColaTaquilla colaTaquilla) {
+	public Taquilla(int id, ColaTaquilla colaTaquilla, boolean taquillasAbiertas) {
 		super();
 		this.id = id;
 		this.colaTaquilla = colaTaquilla;
@@ -34,12 +35,12 @@ public class Taquilla implements Runnable {
 			e.printStackTrace();
 		}
 		
-		System.out.println("Taquilla "+ this.id + " ha vendido una entrada al cliente " + ".");
+		System.out.println("Taquilla "+ this.id + " ha vendido una entrada al Cliente " + cliente.getId() + ".");
 	}
 	
 	@Override
 	public void run() {
-		while (true) {
+		while (taquillasAbiertas) {
 			try {
 				Thread.sleep(500);
 			} catch (InterruptedException e) {
@@ -48,7 +49,10 @@ public class Taquilla implements Runnable {
 			}
 			Cliente cliente = null;
 			cliente = colaTaquilla.siguienteCliente();
-			VenderEntrada(cliente);
+
+			if (cliente != null) {
+				System.out.println("Taquilla "+ this.id + " ha vendido una entrada al Cliente " + cliente.getId() + ".");
+			}
 			
 		}
 		
