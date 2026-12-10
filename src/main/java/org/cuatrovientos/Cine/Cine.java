@@ -14,10 +14,12 @@ public class Cine {
     		int asientos = Configuracion.ASIENTOS;
 
         System.out.println("¡Abre el cine!");
+        //SE CREA EL CONTROLADOR
+        ControlCine controlCine =new ControlCine(Configuracion.ASIENTOS);
         
         List<Taquilla> taquillas = new ArrayList<Taquilla>();
 		List<Thread> hilos = new ArrayList<Thread>();
-		ColaTaquilla colaTaquilla = new ColaTaquilla(1);
+		ColaTaquilla colaTaquilla = new ColaTaquilla(1, controlCine);
 		
 	
 		//SE CREA LA COLA
@@ -28,18 +30,27 @@ public class Cine {
         
 		
         //SE CREAN LAS TAQUILLAS
-        for (int i = 1; i <= Configuracion.NUM_TAQUILLAS; i++) {
+		for (int i = 1; i <= Configuracion.NUM_TAQUILLAS; i++) {
 
-			Taquilla taquilla = new Taquilla(i, colaTaquilla, taquillasAbiertas);
-			taquilla.setId(i);
+		    Taquilla taquilla =
+		            new Taquilla(i, colaTaquilla, controlCine);
 
-			taquillas.add(taquilla);
+		    Thread hiloTaquilla = new Thread(taquilla);
 
-			Thread hiloTaquilla = new Thread(taquilla);
-			hilos.add(hiloTaquilla);
-
-			hiloTaquilla.start();
+		    hilos.add(hiloTaquilla);
+		    hiloTaquilla.start();
 		}
+		
+		try {
+
+		    Thread.sleep(Configuracion.TIEMPO_APERTURA * 60_000L);
+
+		} catch (InterruptedException e) {
+
+		    Thread.currentThread().interrupt();
+		}
+
+		controlCine.cerrarPorTiempo();
         
         
 

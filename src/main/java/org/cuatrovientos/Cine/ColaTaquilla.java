@@ -7,17 +7,18 @@ import java.util.Random;
 import java.util.concurrent.Semaphore;
 
 public class ColaTaquilla implements Runnable {
-
+	private ControlCine controlCine;
 	private ArrayList<Cliente> clientes;
 	private Semaphore semaforo;
 	private Integer contadorClientes;
 	private int id;
 
-	public ColaTaquilla(int id) {
-		clientes = new ArrayList<>();
-		semaforo = new Semaphore(1);
-		contadorClientes = 0;
-		this.id = id;
+	public ColaTaquilla(int id, ControlCine controlCine) {
+	    clientes = new ArrayList<>();
+	    semaforo = new Semaphore(1);
+	    contadorClientes = 0;
+	    this.id = id;
+	    this.controlCine = controlCine;
 	}
 
 	public Integer getContadorClientes() {
@@ -78,7 +79,7 @@ public class ColaTaquilla implements Runnable {
 	@Override
 	public void run() {
 		System.out.println("¡La cola " + this.getId() + " ha abierto! Daos prisa porque en 30 minutos cerramos.");
-		while (true) {
+		while (controlCine.estaAbierto()) {
 			
 			try {
 				Thread.sleep(Configuracion.TIEMPO_ENTRE_CLIENTES * 1000);
@@ -95,6 +96,9 @@ public class ColaTaquilla implements Runnable {
 				añadirCliente(new Cliente(contadorClientes));
 			}
 			System.out.println("¡Ha llegado una cuadrilla de " + cantidadClientes + " clientes!");
+			if (clientes.size() > 5) {
+				System.out.println("¡¡¡Hay " + clientes.size() + " clientes esperando, igual hay que poner más taquillas!!!");
+			}
 		}
 
 	}

@@ -3,7 +3,7 @@ package org.cuatrovientos.Cine;
 
 public class Configuracion {
 	
-	public static final double ACELERACIÓN = 1;
+	public static final double ACELERACIÓN = 0.30;
 
     public static final int ASIENTOS = 200;
 
