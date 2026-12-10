@@ -30,16 +30,12 @@ public class Taquilla implements Runnable {
 				+ (long) (Math.random() * (Configuracion.TIEMPO_MAX_VENTA - Configuracion.TIEMPO_MIN_VENTA + 1)));
 
 		try {
-			Thread.sleep(tiempo);
+			Thread.sleep(tiempo * 1000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		try {
-			Thread.sleep(tiempo * 1000);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
+
 
 		System.out.println("Taquilla " + this.id + " ha vendido una entrada al Cliente " + cliente.getId() + ".");
 	}
@@ -52,7 +48,7 @@ public class Taquilla implements Runnable {
 		while (controlCine.estaAbierto()) {
 
 			try {
-				Thread.sleep(500);
+				Thread.sleep((long) (500 * Configuracion.ACELERACION));
 			} catch (InterruptedException e) {
 				Thread.currentThread().interrupt();
 				return;
