@@ -43,7 +43,7 @@ public class Cine {
 		
 		try {
 
-		    Thread.sleep(Configuracion.TIEMPO_APERTURA * 60_000L);
+		    Thread.sleep((long) (Configuracion.TIEMPO_APERTURA * 60_000L));
 
 		} catch (InterruptedException e) {
 

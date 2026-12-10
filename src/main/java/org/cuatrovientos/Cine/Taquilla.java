@@ -24,9 +24,17 @@ public class Taquilla implements Runnable {
 	}
 
 	private void VenderEntrada(Cliente cliente) {
+		//ESTA PARTE SE HA COMPLICADO UN POCO PORQUE HE CAMBIADO LOS TIEMPOS DEL CONFIG A DOUBLE
 		Random random = new Random();
-		int tiempo = random.nextInt(Configuracion.TIEMPO_MAX_VENTA - Configuracion.TIEMPO_MIN_VENTA + 1)
-				+ Configuracion.TIEMPO_MIN_VENTA;
+		long tiempo = (long) (Configuracion.TIEMPO_MIN_VENTA
+				+ (long) (Math.random() * (Configuracion.TIEMPO_MAX_VENTA - Configuracion.TIEMPO_MIN_VENTA + 1)));
+
+		try {
+			Thread.sleep(tiempo);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		try {
 			Thread.sleep(tiempo * 1000);
 		} catch (InterruptedException e) {
@@ -39,28 +47,28 @@ public class Taquilla implements Runnable {
 	@Override
 	public void run() {
 
-	    System.out.println("¡Taquilla " + id + " abierta!");
+		System.out.println("¡Taquilla " + id + " abierta!");
 
-	    while (controlCine.estaAbierto()) {
+		while (controlCine.estaAbierto()) {
 
-	        try {
-	            Thread.sleep(500);
-	        } catch (InterruptedException e) {
-	            Thread.currentThread().interrupt();
-	            return;
-	        }
+			try {
+				Thread.sleep(500);
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+				return;
+			}
 
-	        Cliente cliente = colaTaquilla.siguienteCliente();
+			Cliente cliente = colaTaquilla.siguienteCliente();
 
-	        if (cliente != null) {
+			if (cliente != null) {
 
-	            if (controlCine.reservarEntrada()) {
-	                VenderEntrada(cliente);
-	            }
-	        }
-	    }
+				if (controlCine.reservarEntrada()) {
+					VenderEntrada(cliente);
+				}
+			}
+		}
 
-	    System.out.println("Taquilla " + id + " cerrada.");
+		System.out.println("Taquilla " + id + " cerrada.");
 	}
 
 }

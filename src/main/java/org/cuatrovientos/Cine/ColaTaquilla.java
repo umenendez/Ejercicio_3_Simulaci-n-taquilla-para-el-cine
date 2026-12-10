@@ -82,7 +82,7 @@ public class ColaTaquilla implements Runnable {
 		while (controlCine.estaAbierto()) {
 			
 			try {
-				Thread.sleep(Configuracion.TIEMPO_ENTRE_CLIENTES * 1000);
+				Thread.sleep((long) (Configuracion.TIEMPO_ENTRE_CLIENTES * 1000));
 			} catch (InterruptedException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
