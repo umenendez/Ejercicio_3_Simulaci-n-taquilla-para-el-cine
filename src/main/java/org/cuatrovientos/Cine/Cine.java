@@ -6,6 +6,8 @@ import java.util.List;
 
 
 public class Cine {
+	public boolean estadoCine = true;
+	public int asientos = Configuracion.ASIENTOS;
     public static void main(String[] args) {
         System.out.println("Abre el cine!");
         
