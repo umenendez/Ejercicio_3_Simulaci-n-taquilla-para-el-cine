@@ -13,7 +13,7 @@ public class Cine {
     		boolean taquillasAbiertas = true;
     		int asientos = Configuracion.ASIENTOS;
 
-        System.out.println("Abre el cine!");
+        System.out.println("¡Abre el cine!");
         
         List<Taquilla> taquillas = new ArrayList<Taquilla>();
 		List<Thread> hilos = new ArrayList<Thread>();
@@ -25,8 +25,6 @@ public class Cine {
 		hilos.add(hilo);
 
 		hilo.start();
-
-		System.out.println("¡La cola " + colaTaquilla.getId() + " ha abierto! Daos prisa porque en 30 minutos cerramos.");
         
 		
         //SE CREAN LAS TAQUILLAS
@@ -41,8 +39,6 @@ public class Cine {
 			hilos.add(hiloTaquilla);
 
 			hiloTaquilla.start();
-
-			System.out.println("¡Taquilla " + taquilla.getId() + " ha abierto! Daos prisa porque en 30 minutos cerramos.");
 		}
         
         

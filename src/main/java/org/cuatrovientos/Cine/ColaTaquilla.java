@@ -8,19 +8,19 @@ import java.util.concurrent.Semaphore;
 
 public class ColaTaquilla implements Runnable {
 
-    private ArrayList<Cliente> clientes;
-    private Semaphore semaforo;
-    private Integer contadorClientes;
-    private int id;
+	private ArrayList<Cliente> clientes;
+	private Semaphore semaforo;
+	private Integer contadorClientes;
+	private int id;
 
-    public ColaTaquilla(int id) {
-        clientes = new ArrayList<>();
-        semaforo = new Semaphore(1);
-        contadorClientes = 0;
-        this.id = id;
-    }
+	public ColaTaquilla(int id) {
+		clientes = new ArrayList<>();
+		semaforo = new Semaphore(1);
+		contadorClientes = 0;
+		this.id = id;
+	}
 
-    public Integer getContadorClientes() {
+	public Integer getContadorClientes() {
 		return contadorClientes;
 	}
 
@@ -37,56 +37,65 @@ public class ColaTaquilla implements Runnable {
 	}
 
 	public void añadirCliente(Cliente cliente) {
-        try {
-            semaforo.acquire();
-            clientes.add(cliente);
-            semaforo.release();
+		try {
+			semaforo.acquire();
+			clientes.add(cliente);
+			semaforo.release();
 
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public Cliente siguienteCliente() {
-        try {
-            semaforo.acquire();
-
-            Cliente cliente = null;
-
-            if (!clientes.isEmpty()) {
-                cliente = clientes.remove(0);
-            }
-
-            semaforo.release();
-
-            return cliente;
-
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            return null;
-        }
-    }
-
-    public int getNumeroClientes() {
-        return clientes.size();
-    }
-
-    @Override
-    public void run() {
-    		try {
-			Thread.sleep(Configuracion.TIEMPO_ENTRE_CLIENTES);
 		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			Thread.currentThread().interrupt();
 		}
-    		Random random = new Random();
-    		int cantidadClientes = random.nextInt(Configuracion.CLIENTES_MINUTO_MAX - Configuracion.CLIENTES_MINUTO_MIN + 1)
-					+ Configuracion.CLIENTES_MINUTO_MIN;
-    		for (int i = 1; i < cantidadClientes; i++) {
-    			contadorClientes++;
-    			clientes.add(new Cliente(contadorClientes));
+	}
+
+	public Cliente siguienteCliente() {
+
+	    try {
+	        semaforo.acquire();
+
+	        try {
+	            Cliente cliente = null;
+
+	            if (!clientes.isEmpty()) {
+	                cliente = clientes.remove(0);
+	            }
+
+	            return cliente;
+
+	        } finally {
+	            semaforo.release();
+	        }
+
+	    } catch (InterruptedException e) {
+	        Thread.currentThread().interrupt();
+	        return null;
+	    }
+	}
+
+	public int getNumeroClientes() {
+		return clientes.size();
+	}
+
+	@Override
+	public void run() {
+		System.out.println("¡La cola " + this.getId() + " ha abierto! Daos prisa porque en 30 minutos cerramos.");
+		while (true) {
+			
+			try {
+				Thread.sleep(Configuracion.TIEMPO_ENTRE_CLIENTES * 1000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
 			}
-    	
-        
-    }
+			Random random = new Random();
+			int cantidadClientes = random
+					.nextInt(Configuracion.CLIENTES_MINUTO_MAX - Configuracion.CLIENTES_MINUTO_MIN + 1)
+					+ Configuracion.CLIENTES_MINUTO_MIN;
+			for (int i = 0; i < cantidadClientes; i++) {
+				contadorClientes++;
+				añadirCliente(new Cliente(contadorClientes));
+			}
+			System.out.println("¡Ha llegado una cuadrilla de " + cantidadClientes + " clientes!");
+		}
+
+	}
 }
