@@ -96,12 +96,19 @@ public class ColaTaquilla implements Runnable {
 	    }
 	}
 
-	public int getNumeroClientes(int numeroCola) {
+	public int getNumeroClientes() {
 	    try {
 	        semaforo.acquire();
 
 	        try {
-	            return colas.get(numeroCola).size();
+	            int total = 0;
+
+	            for (int i = 0; i < colas.size(); i++) {
+	                total += colas.get(i).size();
+	            }
+
+	            return total;
+
 	        } finally {
 	            semaforo.release();
 	        }
