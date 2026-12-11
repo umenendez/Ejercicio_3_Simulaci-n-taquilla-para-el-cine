@@ -96,18 +96,20 @@ public class ColaTaquilla implements Runnable {
 	    }
 	}
 
-	public int getNumeroClientes() {
-		try {
-			semaforo.acquire();
-			try {
-				return clientes.size();
-			} finally {
-				semaforo.release();
-			}
-		} catch (InterruptedException e) {
-			Thread.currentThread().interrupt();
-			return 0;
-		}
+	public int getNumeroClientes(int numeroCola) {
+	    try {
+	        semaforo.acquire();
+
+	        try {
+	            return colas.get(numeroCola).size();
+	        } finally {
+	            semaforo.release();
+	        }
+
+	    } catch (InterruptedException e) {
+	        Thread.currentThread().interrupt();
+	        return 0;
+	    }
 	}
 
 	@Override
