@@ -22,11 +22,22 @@ public class Cine {
 		ColaTaquilla colaTaquilla = new ColaTaquilla(1, controlCine);
 		
 	
-		//SE CREA LA COLA
+		//SE CREAN LAS COLAS
 		Thread hilo = new Thread(colaTaquilla);
 		hilos.add(hilo);
 
 		hilo.start();
+		
+		for (int i = 1; i <= Configuracion.NUM_COLAS; i++) {
+
+		    Taquilla taquilla =
+		            new Taquilla(i, colaTaquilla, controlCine);
+
+		    Thread hiloTaquilla = new Thread(taquilla);
+
+		    hilos.add(hiloTaquilla);
+		    hiloTaquilla.start();
+		}
         
 		
         //SE CREAN LAS TAQUILLAS

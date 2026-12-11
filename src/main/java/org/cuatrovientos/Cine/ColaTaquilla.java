@@ -8,17 +8,22 @@ import java.util.concurrent.Semaphore;
 public class ColaTaquilla implements Runnable {
 
 	private ControlCine controlCine;
-	private ArrayList<Cliente> clientes;
+	private ArrayList<ArrayList<Cliente>> colas;
 	private Semaphore semaforo;
 	private Integer contadorClientes;
 	private int id;
 
 	public ColaTaquilla(int id, ControlCine controlCine) {
-		clientes = new ArrayList<>();
-		semaforo = new Semaphore(1);
-		contadorClientes = 0;
-		this.id = id;
-		this.controlCine = controlCine;
+	    colas = new ArrayList<>();
+
+	    for (int i = 0; i < Configuracion.NUM_COLAS; i++) {
+	        colas.add(new ArrayList<Cliente>());
+	    }
+
+	    semaforo = new Semaphore(1);
+	    contadorClientes = 0;
+	    this.id = id;
+	    this.controlCine = controlCine;
 	}
 
 	public Integer getContadorClientes() {
@@ -37,17 +42,38 @@ public class ColaTaquilla implements Runnable {
 		this.id = id;
 	}
 
-	public void añadirCliente(Cliente cliente) {
-		try {
-			semaforo.acquire();
-			try {
-				clientes.add(cliente);
-			} finally {
-				semaforo.release();
-			}
-		} catch (InterruptedException e) {
-			Thread.currentThread().interrupt();
-		}
+	public boolean añadirCliente(Cliente cliente) {
+	    try {
+	        semaforo.acquire();
+
+	        try {
+	            Random random = new Random();
+
+	            for (int i = 0; i < colas.size(); i++) {
+	                int numero = random.nextInt(colas.size());
+
+	                if (colas.get(numero).size()
+	                        < Configuracion.MAX_CLIENTES_COLA) {
+
+	                    colas.get(numero).add(cliente);
+
+	                    System.out.println(cliente + " entra en la cola "
+	                            + (numero + 1));
+
+	                    return true;
+	                }
+	            }
+
+	            return false;
+
+	        } finally {
+	            semaforo.release();
+	        }
+
+	    } catch (InterruptedException e) {
+	        Thread.currentThread().interrupt();
+	        return false;
+	    }
 	}
 
 	public Cliente siguienteCliente() {
