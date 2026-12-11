@@ -3,11 +3,13 @@ package org.cuatrovientos.Cine;
 
 public class Configuracion {
 
-    public static final double ACELERACION = 0.01;
+    public static final double ACELERACION = 0.1;
 
     public static final int ASIENTOS = 200;
 
     public static final int NUM_TAQUILLAS = 2;
+    public static final int NUM_COLAS = 4;
+    public static final int MAX_CLIENTES_COLA = 10;
 
     public static final double TIEMPO_MIN_VENTA = 2 * ACELERACION;
     public static final double TIEMPO_MAX_VENTA = 3 * ACELERACION;
@@ -17,4 +19,6 @@ public class Configuracion {
 
     public static final double TIEMPO_ENTRE_CLIENTES = 15 * ACELERACION;
     public static final double TIEMPO_APERTURA = 30 * ACELERACION;
+    
+    
 }
