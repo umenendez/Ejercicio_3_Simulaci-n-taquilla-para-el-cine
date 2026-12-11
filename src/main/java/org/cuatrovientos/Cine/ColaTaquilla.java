@@ -43,35 +43,38 @@ public class ColaTaquilla implements Runnable {
 	}
 
 	public boolean añadirCliente(Cliente cliente) {
-		try {
-			semaforo.acquire();
+	    try {
+	        semaforo.acquire();
 
-			try {
-				Random random = new Random();
+	        try {
+	            Random random = new Random();
 
-				for (int i = 0; i < colas.size(); i++) {
-					int numero = random.nextInt(colas.size());
+	            for (int i = 0; i < colas.size(); i++) {
 
-					if (colas.get(numero).size() < Configuracion.MAX_CLIENTES_COLA) {
+	                int numero = random.nextInt(colas.size());
 
-						colas.get(numero).add(cliente);
+	                if (colas.get(numero).size()
+	                        < Configuracion.MAX_CLIENTES_COLA) {
 
-						System.out.println(cliente + " entra en la cola " + (numero + 1));
+	                    colas.get(numero).add(cliente);
 
-						return true;
-					}
-				}
+	                    System.out.println("Cliente " + cliente.getId()
+	                            + " entra en la cola " + (numero + 1));
 
-				return false;
+	                    return true;
+	                }
+	            }
 
-			} finally {
-				semaforo.release();
-			}
+	            return false;
 
-		} catch (InterruptedException e) {
-			Thread.currentThread().interrupt();
-			return false;
-		}
+	        } finally {
+	            semaforo.release();
+	        }
+
+	    } catch (InterruptedException e) {
+	        Thread.currentThread().interrupt();
+	        return false;
+	    }
 	}
 
 	public Cliente siguienteCliente(int numeroCola) {
@@ -152,20 +155,18 @@ public class ColaTaquilla implements Runnable {
 				contadorClientes++;
 
 				añadirCliente(new Cliente(contadorClientes));
-
-				System.out.println("¡Hola! Soy cliente " + contadorClientes + ", quiero una entrada.");
 			}
 
 			if (!controlCine.estaAbierto()) {
 				break;
 			}
-
-			System.out.println("¡Ha llegado una cuadrilla de " + cantidadClientes + " clientes en este minuto!");
-
 			int esperando = getNumeroClientes();
 
-			if (esperando > 5) {
+			if (esperando > Configuracion.MAX_CLIENTES_COLA / 2 || esperando < Configuracion.MAX_CLIENTES_COLA) {
 				System.out.println("¡¡¡Hay " + esperando + " clientes esperando, igual hay que poner más taquillas!!!");
+			}if (esperando == Configuracion.MAX_CLIENTES_COLA * Configuracion.NUM_COLAS) {
+				System.out.println("¡¡¡ALERTA ROJAAAA!!!");
+				System.out.println("¡¡¡TODAS LAS COLAS ESTÄN LLENAS!!!");
 			}
 		}
 
