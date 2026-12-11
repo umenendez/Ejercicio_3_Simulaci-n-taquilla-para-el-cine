@@ -14,16 +14,16 @@ public class ColaTaquilla implements Runnable {
 	private int id;
 
 	public ColaTaquilla(int id, ControlCine controlCine) {
-	    colas = new ArrayList<>();
+		colas = new ArrayList<>();
 
-	    for (int i = 0; i < Configuracion.NUM_COLAS; i++) {
-	        colas.add(new ArrayList<Cliente>());
-	    }
+		for (int i = 0; i < Configuracion.NUM_COLAS; i++) {
+			colas.add(new ArrayList<Cliente>());
+		}
 
-	    semaforo = new Semaphore(1);
-	    contadorClientes = 0;
-	    this.id = id;
-	    this.controlCine = controlCine;
+		semaforo = new Semaphore(1);
+		contadorClientes = 0;
+		this.id = id;
+		this.controlCine = controlCine;
 	}
 
 	public Integer getContadorClientes() {
@@ -43,86 +43,85 @@ public class ColaTaquilla implements Runnable {
 	}
 
 	public boolean añadirCliente(Cliente cliente) {
-	    try {
-	        semaforo.acquire();
+		try {
+			semaforo.acquire();
 
-	        try {
-	            Random random = new Random();
+			try {
+				Random random = new Random();
 
-	            for (int i = 0; i < colas.size(); i++) {
-	                int numero = random.nextInt(colas.size());
+				for (int i = 0; i < colas.size(); i++) {
+					int numero = random.nextInt(colas.size());
 
-	                if (colas.get(numero).size()< Configuracion.MAX_CLIENTES_COLA) {
+					if (colas.get(numero).size() < Configuracion.MAX_CLIENTES_COLA) {
 
-	                    colas.get(numero).add(cliente);
+						colas.get(numero).add(cliente);
 
-	                    System.out.println(cliente + " entra en la cola "
-	                            + (numero + 1));
+						System.out.println(cliente + " entra en la cola " + (numero + 1));
 
-	                    return true;
-	                }
-	            }
+						return true;
+					}
+				}
 
-	            return false;
+				return false;
 
-	        } finally {
-	            semaforo.release();
-	        }
+			} finally {
+				semaforo.release();
+			}
 
-	    } catch (InterruptedException e) {
-	        Thread.currentThread().interrupt();
-	        return false;
-	    }
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			return false;
+		}
 	}
 
 	public Cliente siguienteCliente(int numeroCola) {
-	    try {
-	        semaforo.acquire();
+		try {
+			semaforo.acquire();
 
-	        try {
-	            if (!colas.get(numeroCola).isEmpty()) {
-	                return colas.get(numeroCola).remove(0);
-	            }
+			try {
+				if (!colas.get(numeroCola).isEmpty()) {
+					return colas.get(numeroCola).remove(0);
+				}
 
-	            return null;
+				return null;
 
-	        } finally {
-	            semaforo.release();
-	        }
+			} finally {
+				semaforo.release();
+			}
 
-	    } catch (InterruptedException e) {
-	        Thread.currentThread().interrupt();
-	        return null;
-	    }
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			return null;
+		}
 	}
 
 	public int getNumeroClientes() {
-	    try {
-	        semaforo.acquire();
+		try {
+			semaforo.acquire();
 
-	        try {
-	            int total = 0;
+			try {
+				int total = 0;
 
-	            for (int i = 0; i < colas.size(); i++) {
-	                total += colas.get(i).size();
-	            }
+				for (int i = 0; i < colas.size(); i++) {
+					total += colas.get(i).size();
+				}
+				return total;
 
-	            return total;
+			} finally {
+				semaforo.release();
+			}
 
-	        } finally {
-	            semaforo.release();
-	        }
-
-	    } catch (InterruptedException e) {
-	        Thread.currentThread().interrupt();
-	        return 0;
-	    }
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			return 0;
+		}
 	}
 
 	@Override
 	public void run() {
 
-		System.out.println("¡La cola " + this.getId() + " ha abierto! Daos prisa porque en 30 minutos cerramos.");
+		System.out.println(
+				"¡La cola ha abierto! Daos prisa porque en " + Configuracion.TIEMPO_APERTURA + " minutos cerramos.");
 
 		Random random = new Random();
 

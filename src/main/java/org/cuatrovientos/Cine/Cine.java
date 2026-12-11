@@ -22,7 +22,7 @@ public class Cine {
 		ColaTaquilla colaTaquilla = new ColaTaquilla(1, controlCine);
 		
 	
-		//SE CREAN LAS COLAS
+		//SE CREA LA COLA
 		Thread hilo = new Thread(colaTaquilla);
 		hilos.add(hilo);
 
