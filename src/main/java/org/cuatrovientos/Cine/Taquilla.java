@@ -24,7 +24,8 @@ public class Taquilla implements Runnable {
 	}
 
 	private void VenderEntrada(Cliente cliente) {
-		//ESTA PARTE SE HA COMPLICADO UN POCO PORQUE HE CAMBIADO LOS TIEMPOS DEL CONFIG A DOUBLE
+		// ESTA PARTE SE HA COMPLICADO UN POCO PORQUE HE CAMBIADO LOS TIEMPOS DEL CONFIG
+		// A DOUBLE
 		Random random = new Random();
 		long tiempo = (long) (Configuracion.TIEMPO_MIN_VENTA
 				+ (long) (Math.random() * (Configuracion.TIEMPO_MAX_VENTA - Configuracion.TIEMPO_MIN_VENTA + 1)));
@@ -35,7 +36,6 @@ public class Taquilla implements Runnable {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
 
 		System.out.println("Taquilla " + this.id + " ha vendido una entrada al Cliente " + cliente.getId() + ".");
 	}
@@ -54,8 +54,12 @@ public class Taquilla implements Runnable {
 				return;
 			}
 
-			Cliente cliente = colaTaquilla.siguienteCliente();
+			Random random = new Random();
 
+			int numeroCola = random.nextInt(Configuracion.NUM_COLAS);
+
+			Cliente cliente = colaTaquilla.siguienteCliente(numeroCola);
+			
 			if (cliente != null) {
 
 				if (controlCine.reservarEntrada()) {
