@@ -52,8 +52,7 @@ public class ColaTaquilla implements Runnable {
 	            for (int i = 0; i < colas.size(); i++) {
 	                int numero = random.nextInt(colas.size());
 
-	                if (colas.get(numero).size()
-	                        < Configuracion.MAX_CLIENTES_COLA) {
+	                if (colas.get(numero).size()< Configuracion.MAX_CLIENTES_COLA) {
 
 	                    colas.get(numero).add(cliente);
 
@@ -76,21 +75,25 @@ public class ColaTaquilla implements Runnable {
 	    }
 	}
 
-	public Cliente siguienteCliente() {
-		try {
-			semaforo.acquire();
-			try {
-				if (!clientes.isEmpty()) {
-					return clientes.remove(0);
-				}
-				return null;
-			} finally {
-				semaforo.release();
-			}
-		} catch (InterruptedException e) {
-			Thread.currentThread().interrupt();
-			return null;
-		}
+	public Cliente siguienteCliente(int numeroCola) {
+	    try {
+	        semaforo.acquire();
+
+	        try {
+	            if (!colas.get(numeroCola).isEmpty()) {
+	                return colas.get(numeroCola).remove(0);
+	            }
+
+	            return null;
+
+	        } finally {
+	            semaforo.release();
+	        }
+
+	    } catch (InterruptedException e) {
+	        Thread.currentThread().interrupt();
+	        return null;
+	    }
 	}
 
 	public int getNumeroClientes() {
